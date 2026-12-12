@@ -1,0 +1,7 @@
+numpy
+pandas
+requests
+pyserial
+matplotlib
+scipy
+tzdata
