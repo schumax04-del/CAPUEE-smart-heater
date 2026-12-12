@@ -1,0 +1,77 @@
+[Fri 00:00] T=20.9 °C | I=n/a | P=0 W | P_plan=2020 W -> 6/27 slots -> OFF
+[Fri 00:15] T=20.5 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/26 slots -> OFF
+[Fri 00:30] T=20.3 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/25 slots -> OFF
+[Fri 00:45] T=20.5 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/24 slots -> OFF
+[Fri 01:00] T=20.5 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/23 slots -> OFF
+[Fri 01:15] T=20.4 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/22 slots -> OFF
+Ready hour set to 05:00 (next deadline: Fri 05:00)
+[Fri 01:23] T=20.3 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/14 slots -> OFF
+[Fri 01:30] T=20.2 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/13 slots -> OFF
+[Fri 01:45] T=20.3 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/12 slots -> OFF
+[Fri 02:00] T=20.2 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/11 slots -> OFF
+[Fri 02:15] T=20.2 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/10 slots -> OFF
+[Fri 02:30] T=20.2 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/9 slots -> OFF
+[Fri 02:45] T=20.2 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/8 slots -> OFF
+[Fri 03:00] T=20.2 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/7 slots -> OFF
+[Fri 03:15] T=20.2 °C | I=0.00 A | P=0 W | P_plan=2020 W -> 6/6 slots -> ON
+Arduino: FLOW:ON
+[Fri 03:30] T=20.2 °C | I=9.43 A | P=2168 W | P_plan=2176 W -> 5/5 slots -> ON
+[Fri 03:45] T=20.2 °C | I=9.37 A | P=2155 W | P_plan=2169 W -> 4/4 slots -> ON
+[Fri 04:00] T=20.6 °C | I=9.37 A | P=2156 W | P_plan=2159 W -> 3/3 slots -> ON
+[Fri 04:15] T=22.5 °C | I=9.34 A | P=2149 W | P_plan=2153 W -> 2/2 slots -> ON
+[Fri 04:30] T=24.5 °C | I=9.35 A | P=2151 W | P_plan=2150 W -> 1/1 slots -> ON
+[Fri 04:45] T=26.7 °C | I=9.32 A | P=2144 W | P_plan=2149 W -> 1/1 slots -> ON
+[Fri 05:00] Deadline reached | T=28.7 °C | I=9.34 A | P=2148 W -> target 40.0 °C NOT reached -> heater OFF.
+[Fri 05:00] Next deadline scheduled: Sat 05:00
+Arduino: FLOW:OFF
+[Fri 05:15] T=31.4 °C | I=0.00 A | P=0 W | P_plan=2126 W -> 3/94 slots -> OFF
+[Fri 05:30] T=33.9 °C | I=0.00 A | P=0 W | P_plan=2126 W -> 3/93 slots -> OFF
+Ready hour set to 09:00 (next deadline: Fri 09:00)
+[Fri 05:38] T=34.7 °C | I=0.00 A | P=0 W | P_plan=2126 W -> 2/13 slots -> ON
+Arduino: FLOW:ON
+[Fri 05:45] T=35.2 °C | I=9.47 A | P=2179 W | P_plan=2080 W -> 2/12 slots -> ON
+[Fri 06:00] T=36.1 °C | I=9.36 A | P=2152 W | P_plan=2085 W -> 2/11 slots -> ON
+[Fri 06:15] T=37.2 °C | I=9.30 A | P=2139 W | P_plan=2154 W -> 1/10 slots -> ON
+[Fri 06:30] T=39.5 °C | I=9.30 A | P=2138 W | P_plan=2144 W -> 1/9 slots -> OFF
+Arduino: FLOW:OFF
+[Fri 06:45] T=41.5 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/8 slots -> OFF
+[Fri 07:00] T=43.3 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/7 slots -> OFF
+[Fri 07:15] T=44.5 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/6 slots -> OFF
+[Fri 07:30] T=45.0 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/5 slots -> OFF
+[Fri 07:45] T=45.1 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/4 slots -> OFF
+[Fri 08:00] T=45.7 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/3 slots -> OFF
+[Fri 08:15] T=45.8 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/2 slots -> OFF
+[Fri 08:30] T=45.9 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/1 slots -> OFF
+[Fri 08:45] T=46.1 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/1 slots -> OFF
+[Fri 09:00] Deadline reached | T=46.2 °C | I=0.00 A | P=0 W -> target 40.0 °C reached -> heater OFF.
+[Fri 09:00] Next deadline scheduled: Sat 09:00
+[Fri 09:15] T=46.3 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 0/94 slots -> OFF
+Target temperature set to 55.0 C
+[Fri 09:21] T=46.0 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 4/94 slots -> OFF
+[Fri 09:30] T=46.0 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 4/93 slots -> OFF
+Ready hour set to 12:00 (next deadline: Fri 12:00)
+[Fri 09:42] T=46.0 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 3/9 slots -> OFF
+[Fri 09:45] T=46.0 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 3/8 slots -> OFF
+[Fri 10:00] T=46.1 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 3/7 slots -> OFF
+[Fri 10:15] T=46.2 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 3/6 slots -> OFF
+[Fri 10:30] T=46.0 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 3/5 slots -> OFF
+[Fri 10:45] T=45.9 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 3/4 slots -> OFF
+[Fri 11:00] T=45.9 °C | I=0.00 A | P=0 W | P_plan=2099 W -> 3/3 slots -> ON
+Arduino: FLOW:ON
+[Fri 11:15] T=46.1 °C | I=9.41 A | P=2165 W | P_plan=2006 W -> 2/2 slots -> ON
+[Fri 11:30] T=46.2 °C | I=9.35 A | P=2150 W | P_plan=2011 W -> 1/1 slots -> ON
+[Fri 11:45] T=47.6 °C | I=9.29 A | P=2137 W | P_plan=2150 W -> 1/1 slots -> ON
+[Fri 12:00] Deadline reached | T=49.8 °C | I=9.34 A | P=2147 W -> target 55.0 °C NOT reached -> heater OFF.
+[Fri 12:00] Next deadline scheduled: Sat 12:00
+Arduino: FLOW:OFF
+Stopped by user
+
+--- SESSION SUMMARY (deadline Fri 12:00 | target 55.0 °C) ---
+Final temperature : 51.1 °C
+Measured heater   : I = 9.16 A -> P = 2107 W @ 230 V
+Smart MPC         : €0.0140 (0.078 kWh | heat time: 3h 37m (130s lab))
+Constant 55.0°C   : €0.0105 (Savings: €-0.0035 | heat time: 2h 15m (81s lab))
+Just-in-Time      : €0.0087 (Savings: €-0.0052 | heat time: 2h 15m (81s lab))
+Mid-run changes   : Ready time: 07:00 -> 05:00; Ready time: 05:00 -> 09:00; Target temp: 40.0 -> 55.0 °C; Ready time: 09:00 -> 12:00
+(Baselines simulated with P = 2127 W)
+Summary plot saved: C:\Users\schum\Downloads\boiler_summary_20261211_1200.png
