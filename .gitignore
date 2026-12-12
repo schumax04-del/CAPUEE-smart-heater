@@ -2,4 +2,4 @@
 __pycache__/
 *.pyc
 .env
-arduino/energy_controller/secrets.h
+secrets.h
