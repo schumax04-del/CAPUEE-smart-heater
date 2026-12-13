@@ -2,4 +2,4 @@
 __pycache__/
 *.pyc
 .env
-secrets.h
+src/esp_controller/secrets.h
