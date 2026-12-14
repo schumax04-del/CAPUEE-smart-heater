@@ -1,6 +1,13 @@
 /*
  * energy_controller.ino  (ESP32)
  *
+ * Features:
+ *   - Controls the heater relay on pin D2 (starts OFF) via serial commands ('H' ON, 'L' OFF).
+ *   - Measures AC RMS current via an ADS1115 I2C ADC (0x48) and reports current and flow changes.
+ *   - Reads a TMP36 sensor on A0 every 5 ms and reports a trimmed-mean temperature once per second.
+ *   - Runs a Telegram bot on Core 0 (credentials in secrets.h) for /ready, /temp, and /status,
+ *     defaulting to 30.0 C at 07:00 and forwarding target updates over mutex-protected Serial.
+ *
  * Serial protocol (115200 baud):
  *   ESP32 -> Python : "T:45.62", "T:ERR", "I:1.234", "FLOW:ON/OFF", "STATE:ON/OFF",
  *                     "READY:18:30", "TARGET:45.0"
@@ -13,7 +20,7 @@
 #include <UniversalTelegramBot.h>
 #include <ArduinoJson.h>
 #include <algorithm>
-#include <secrets.h>
+#include "secrets.h"  // Local Wi-Fi and Telegram credentials
 
 //==================================================================================================
 // CONFIGURATION
@@ -59,16 +66,17 @@ volatile double lastFilteredIrms = 0.0;
 volatile bool   relayOn          = false;
 volatile bool   currentFlowing   = false;
 const float FLOW_THRESHOLD_A = 0.2;
-float  targetTempC  = 40.0;
-String readyTimeStr = "06:00";
+float  targetTempC  = 30.0;       // Default target temperature (°C)
+String readyTimeStr = "07:00";    // Default target ready time (7:00 AM)
 const float MIN_TARGET_C = 15.0;
 const float MAX_TARGET_C = 59.0;
 
-SemaphoreHandle_t serialMutex;
+SemaphoreHandle_t serialMutex;  // Serializes writes between Core 0 and Core 1
 
 //==================================================================================================
 // Serial output (thread-safe, one full line at a time)
 //==================================================================================================
+// Sends one complete line over Serial while holding the mutex so Core 0 and Core 1 outputs do not mix.
 void sendLine(const String& s) {
   xSemaphoreTake(serialMutex, portMAX_DELAY);
   Serial.println(s);
@@ -78,6 +86,7 @@ void sendLine(const String& s) {
 //==================================================================================================
 // ADS1115
 //==================================================================================================
+// Initializes the I2C bus and configures the ADS1115 for continuous single-ended sampling on AIN1 at 860 SPS.
 void config_i2c() {
   Wire.begin();
   Wire.beginTransmission(ADS1115_ADDRESS);
@@ -88,6 +97,7 @@ void config_i2c() {
   delay(500);
 }
 
+// Reads the latest 16-bit conversion register from the ADS1115 and converts it to volts.
 float read_voltage() {
   Wire.beginTransmission(ADS1115_ADDRESS);
   Wire.write(0x00);
@@ -100,12 +110,14 @@ float read_voltage() {
 //==================================================================================================
 // Relay
 //==================================================================================================
+// Updates the relay output pin and reports the new relay state over Serial.
 void setRelay(bool on) {
   relayOn = on;
   digitalWrite(RELAY_PIN, on ? RELAY_ON_LEVEL : RELAY_OFF_LEVEL);
   sendLine(on ? "STATE:ON" : "STATE:OFF");
 }
 
+// Builds a single summary string containing relay state, temperature, target settings, current, and flow status.
 String statusText() {
   float t = lastTempC;
   return "Relay: " + String(relayOn ? "ON" : "OFF") +
@@ -118,12 +130,14 @@ String statusText() {
 //==================================================================================================
 // Temperature
 //==================================================================================================
+// Sets the ESP32 ADC to 12-bit resolution and initializes the temperature sampling timers.
 void setupTemperature() {
   analogReadResolution(12);
   lastTempReportMs = millis();
   lastTempAdcMs    = lastTempReportMs;
 }
 
+// Samples the TMP36 every 5 ms and transmits a trimmed-mean Celsius reading once per second.
 void sampleTemperature() {
   unsigned long now = millis();
 
@@ -150,7 +164,7 @@ void sampleTemperature() {
       return;
     }
 
-    lastTempC = (mV - 500.0) / 10.0 + T_offset;
+    lastTempC = (mV - 500.0) / 10.0 + T_offset;  // TMP36: 500 mV at 0 C, 10 mV/C
     sendLine("T:" + String(lastTempC, 2));
   }
 }
@@ -158,6 +172,7 @@ void sampleTemperature() {
 //==================================================================================================
 // Current
 //==================================================================================================
+// Accumulates squared current samples into RMS windows, averages 50 windows, and reports current and flow changes over Serial.
 void sampleCurrent() {
   act_time = micros();
   difTime  = act_time - time_ant;
@@ -198,6 +213,7 @@ void sampleCurrent() {
 //==================================================================================================
 // Serial commands from Python
 //==================================================================================================
+// Reads incoming bytes from Python and switches the relay ON for 'H' or OFF for 'L'.
 void handleSerial() {
   while (Serial.available() > 0) {
     char c = (char)Serial.read();
@@ -209,9 +225,10 @@ void handleSerial() {
 //==================================================================================================
 // Telegram
 //==================================================================================================
+// Parses a numeric temperature string and checks that it falls within the allowed target range.
 bool parseTargetTemp(String arg, float& outTemp) {
   arg.trim();
-  arg.replace(',', '.');
+  arg.replace(',', '.');  // Accept decimal comma
   if (arg.length() == 0) return false;
 
   bool hasDigit = false, hasDot = false;
@@ -229,6 +246,7 @@ bool parseTargetTemp(String arg, float& outTemp) {
   return true;
 }
 
+// Parses an HH or HH:MM string and validates that hours and minutes are within 24-hour clock bounds.
 bool parseReadyTime(String arg, int& outH, int& outM) {
   arg.trim();
   if (arg.length() == 0 || !isDigit(arg[0])) return false;
@@ -249,6 +267,7 @@ bool parseReadyTime(String arg, int& outH, int& outM) {
   return true;
 }
 
+// Processes authorized /ready, /temp, and /status Telegram commands and forwards updates over Serial.
 void handleNewMessages(int numNewMessages) {
   for (int i = 0; i < numNewMessages; i++) {
     String chat_id = String(bot.messages[i].chat_id);
@@ -300,6 +319,7 @@ void handleNewMessages(int numNewMessages) {
   }
 }
 
+// Polls the Telegram Bot API at the configured interval and passes any new messages to handleNewMessages.
 void handleTelegram() {
   if (millis() - lastTimeBotRan >= BOT_REQUEST_DELAY) {
     int numNewMessages = bot.getUpdates(bot.last_message_received + 1);
@@ -311,6 +331,7 @@ void handleTelegram() {
   }
 }
 
+// Runs Telegram polling continuously inside a FreeRTOS task pinned to Core 0.
 void telegramTask(void*) {
   for (;;) {
     handleTelegram();
@@ -318,6 +339,7 @@ void telegramTask(void*) {
   }
 }
 
+// Connects the ESP32 to Wi-Fi, configures Telegram TLS verification, and sends a startup message.
 void setupTelegram() {
   WiFi.mode(WIFI_STA);
   WiFi.begin(ssid, password);
@@ -334,6 +356,7 @@ void setupTelegram() {
 //==================================================================================================
 // setup / loop
 //==================================================================================================
+// Initializes Serial, sensors, the relay in the OFF state, Wi-Fi/Telegram, and the Core 0 Telegram task.
 void setup() {
   Serial.begin(115200);
   serialMutex = xSemaphoreCreateMutex();
@@ -345,9 +368,10 @@ void setup() {
   setRelay(false);
 
   setupTelegram();
-  xTaskCreatePinnedToCore(telegramTask, "telegram", 12288, nullptr, 1, nullptr, 0);
+  xTaskCreatePinnedToCore(telegramTask, "telegram", 12288, nullptr, 1, nullptr, 0);  // Run polling on Core 0
 }
 
+// Repeatedly polls current sensing, temperature measurement, and incoming Serial commands on Core 1.
 void loop() {
   sampleCurrent();
   sampleTemperature();
